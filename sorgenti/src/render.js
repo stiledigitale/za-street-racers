@@ -1636,13 +1636,13 @@ const RENDER = (function () {
     const bg = c.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#1d1733'); bg.addColorStop(1, '#0d0a14'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
     c.fillStyle = '#ff2e7e'; c.fillRect(0, 0, w, 6);
     /* posizione e tempo */
-    skewPanel(c, 24, 24, 170, 110, 16, '#ffd23f');
-    c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = fd(900, 70); c.fillText(st.pos + '°', 106, 68);
-    c.font = fd(800, 18); c.fillText(TX('hud.ofN', st.racers.length), 104, 116);
-    c.textAlign = 'right'; c.fillStyle = '#fff6e8'; c.font = fd(900, 84); c.fillText((p.finished ? p.finishTime : p.time).toFixed(3), w - 24, 72);
-    c.font = fd(800, 24); c.fillStyle = '#b4a9dc'; c.fillText(TX('hud.secs', Math.round(p.v * 3.6)), w - 28, 122);
+    skewPanel(c, 24, 18, 150, 92, 14, '#ffd23f');
+    c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = fd(900, 58); c.fillText(st.pos + '°', 98, 56);
+    c.font = fd(800, 16); c.fillText(TX('hud.ofN', st.racers.length), 96, 96);
+    c.textAlign = 'right'; c.fillStyle = '#fff6e8'; c.font = fd(900, 70); c.fillText((p.finished ? p.finishTime : p.time).toFixed(3), w - 24, 56);
+    c.font = fd(800, 24); c.fillStyle = '#b4a9dc'; c.fillText(TX('hud.secs', Math.round(p.v * 3.6)), w - 28, 100);
     /* mini pista */
-    const tx = 40, tw = w - 90, ty = 176;
+    const tx = 40, tw = w - 90, ty = 140;
     rrect(c, tx, ty - 7, tw, 14, 7); inked(c, '#2a2148', 3);
     for (let k = 0; k < 4; k++) { c.fillStyle = k % 2 ? '#fff6e8' : INK; c.fillRect(tx + tw - 10, ty - 12 + k * 6, 10, 6); }
     st.racers.forEach(r => {
@@ -1651,7 +1651,7 @@ const RENDER = (function () {
       if (me) { c.fillStyle = INK; c.font = fd(900, 14); c.textAlign = 'center'; c.fillText(TX('hud.you'), tx + f * tw, ty - (r.lane - 1.5) * 3 + 1, 30); }
     });
     /* semaforo, stato, motore */
-    const ph2 = st.phase, ly = 240;
+    const ph2 = st.phase, ly = 196;
     for (let i = 0; i < 3; i++) {
       let col = '#3a3150';
       if (ph2 === 'stage' && i === 0) col = '#ffb22a';
@@ -1660,21 +1660,20 @@ const RENDER = (function () {
       c.beginPath(); c.arc(48 + i * 52, ly, 20, 0, TAU); inked(c, col, 4);
     }
     c.textAlign = 'left'; c.font = fd(800, 24); c.fillStyle = '#b4a9dc';
-    c.fillText(ph2 === 'stage' ? TX('race.ready') : ph2 === 'red' ? TX('hud.red') : TX('hud.green'), 196, ly, w - 420);
-    const hx = w - 230, hw = 200;
-    c.fillText(TX('hud.engine', Math.round(p.health)), hx, ly - 22, hw);
+    const hx = 178, hw = 150; c.font = fd(800, 18);
+    c.fillText(TX('hud.engine', Math.round(p.health)), hx, ly - 20, hw);
     rrect(c, hx, ly - 4, hw, 18, 5); inked(c, '#2a2148', 3);
     if (p.health > 0) { rrect(c, hx + 2, ly - 2, (hw - 4) * p.health / 100, 14, 4); c.fillStyle = p.health > 60 ? '#3cf07a' : p.health > 40 ? '#ffd23f' : '#ff4b3e'; c.fill(); }
-    /* nitro, sotto il semaforo */
+    /* nitro, sulla stessa riga del semaforo */
     if (typeof SIM !== 'undefined' && SIM.nitroLeft && NUI && okImg(NUI.frame) && okImg(NUI.bottle) && okImg(NUI.fill)) {
-      const nl = SIM.nitroLeft(p), ny = 300, bh = 54, bw = NUI.bottle.width * bh / NUI.bottle.height, fw = 420, nx = (w - fw - bw) / 2;
+      const nl = SIM.nitroLeft(p), ny = ly, bh = 50, bw = NUI.bottle.width * bh / NUI.bottle.height, fw = 300, nx = w - 24 - fw - bw - 6;
       c.drawImage(NUI.bottle, nx, ny - bh / 2, bw, bh);
       const fx = nx + bw + 6, fh = NUI.frame.height * fw / NUI.frame.width, fy = ny - fh / 2, inn = NITRO_UI.inner;
       c.drawImage(NUI.frame, fx, fy, fw, fh);
       if (nl > 0) { c.save(); if (p.nitroT > 0) c.globalAlpha = 0.65 + 0.35 * Math.abs(Math.sin(performance.now() / 60)); c.drawImage(NUI.fill, fx + inn[0] * fw, fy + inn[1] * fh, (inn[2] - inn[0]) * fw * nl, (inn[3] - inn[1]) * fh); c.restore(); }
     }
     /* contagiri grande: tra la nitro e i pulsanti in basso */
-    const top = 345, bottom = h - 370, R = Math.max(100, Math.min(260, (bottom - top - 50) / 2)), cy = top + R + 6;
+    const top = 232, bottom = h - 250, R = Math.max(100, Math.min(250, (bottom - top - 44) / 2)), cy = top + R + 6;
     tach(c, w / 2, cy, R, st);
     /* ultima cambiata */
     let ql = '', qc = '#b4a9dc';

@@ -330,11 +330,11 @@ td.r, th.r { text-align: right; }
 html.pt body { align-items: stretch; }
 html.pt #stage { width: 100vw; height: 100vh; height: 100dvh; aspect-ratio: auto; max-height: none; font-size: max(11px, 3.3cqw); background: #0d0a14; }
 html.pt #cv { inset: 0 0 auto 0; height: 56.25cqw; }
-html.pt.racing #cvP { display: block; position: absolute; left: 0; right: 0; top: 56.25cqw; bottom: 0; width: 100%; height: calc(100cqh - 56.25cqw); }
-html.pt #touch { padding: 0 4cqw 5cqw; }
+html.pt.racing #cvP { display: block; position: absolute; left: 0; right: 0; top: var(--hudTop, 56.25cqw); bottom: 0; width: 100%; height: calc(100cqh - var(--hudTop, 56.25cqw)); }
+html.pt #touch { padding: 0 4cqw 4cqw; }
 html.pt #touch.on { justify-content: space-between; }
-html.pt #touch .imgbtn { width: 46cqw; }
-html.pt .nitrobtn { width: 30cqw; height: 30cqw; font-size: 5.5cqw; margin: 0 0 4cqw 2cqw; }
+html.pt #touch .imgbtn { width: 40cqw; }
+html.pt .nitrobtn { width: 26cqw; height: 26cqw; font-size: 5.5cqw; margin: 0 0 4cqw 2cqw; }
 html.pt #corner { top: auto; bottom: auto; top: calc(56.25cqw + 2cqw); right: 3cqw; flex-direction: row; display: none; }
 html.pt #corner.on { display: none; }
 html.pt.racing #corner.on { display: flex; top: 2cqw; left: 3cqw; right: auto; }
@@ -342,7 +342,7 @@ html.pt #btnPause { width: 12cqw; }
 /* menu in verticale: dati in alto, sotto lo schieramento delle auto, menu compatto in basso */
 .mscene { display: none; }
 html.pt #cv { top: var(--sceneTop, 0px); }
-html.pt.racing #cv { top: 0; }
+
 html.pt #scrMenu.on { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(56.25cqw, 1fr) auto auto auto auto auto; gap: min(2cqw, 1cqh); padding: 0 3cqw min(3cqw, 2cqh) !important; overflow: hidden; background: none; }
 html.pt #scrMenu > * { position: static; width: auto; transform: none; margin: 0; }
 html.pt .mscene { display: block; grid-column: 1 / -1; order: 1; pointer-events: none; align-self: stretch; height: auto; }

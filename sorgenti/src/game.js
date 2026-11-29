@@ -16,6 +16,14 @@
   /* in verticale la scena del menu va sotto la barra dei dati, nello spazio riservato */
   function placeScene() {
     const m = $('mScene'), st = $('stage');
+    if (PT && isRacing()) {
+      /* gara in verticale: pista e auto più grandi fin quasi a metà schermo (si perdono un po' i bordi), cruscotto sotto */
+      const sr = st.getBoundingClientRect(), h = Math.round(Math.max(sr.width * 0.5625, Math.min(sr.height * 0.46, sr.width * 1.05))), w = Math.round(h * 16 / 9);
+      const left = Math.round(Math.min(0, Math.max(sr.width - w, sr.width / 2 - w * 0.5)));
+      const css = 'top:0px;height:' + h + 'px;width:' + w + 'px;left:' + left + 'px;right:auto';
+      if (cv.style.cssText.replace(/\s/g, '') !== css.replace(/\s/g, '') + ';') { cv.style.cssText = css; st.style.setProperty('--hudTop', h + 'px'); fitCanvas(); setTimeout(fitP, 20); }
+      return;
+    }
     if (!PT || !m || !$('scrMenu').classList.contains('on')) { if (cv.style.width) { cv.style.cssText = ''; fitCanvas(); } return; }
     /* la scena riempie lo spazio tra la barra e il menu, ingrandita e centrata sullo schieramento */
     const r = m.getBoundingClientRect(), sr = st.getBoundingClientRect();
