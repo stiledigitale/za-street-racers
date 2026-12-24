@@ -150,6 +150,7 @@ const I18N = {
   'common.close': ["Chiudi", "Close", "Schließen", "Cerrar", "Fermer"],
   'xmas.badge': ["🎄 EDIZIONE DI NATALE", "🎄 CHRISTMAS EDITION", "🎄 WEIHNACHTSEDITION", "🎄 EDICIÓN DE NAVIDAD", "🎄 ÉDITION DE NOËL"],
   'xmas.band': ["🎄 BUON NATALE · EDIZIONE DI NATALE 🎅", "🎄 MERRY CHRISTMAS · CHRISTMAS EDITION 🎅", "🎄 FROHE WEIHNACHTEN · WEIHNACHTSEDITION 🎅", "🎄 FELIZ NAVIDAD · EDICIÓN DE NAVIDAD 🎅", "🎄 JOYEUX NOËL · ÉDITION DE NOËL 🎅"],
+  'xmas.poster': ["Locandina di Natale", "Christmas poster", "Weihnachtsplakat", "Póster de Navidad", "Affiche de Noël"],
   'xmas.share': ["Buon Natale da ZA Street Racers! 🎄 Una strada, un quarto di miglio, il tempo dipende da te. Sfidami:", "Merry Christmas from ZA Street Racers! 🎄 One street, a quarter mile, the time is up to you. Race me:", "Frohe Weihnachten von ZA Street Racers! 🎄 Eine Straße, eine Viertelmeile. Fordere mich heraus:", "¡Feliz Navidad desde ZA Street Racers! 🎄 Una calle, un cuarto de milla. Rétame:", "Joyeux Noël de ZA Street Racers ! 🎄 Une rue, un quart de mile. Défie-moi :"],
   'menu.solo': ["A CRONOMETRO", "TIME ATTACK", "ZEITFAHREN", "CONTRARRELOJ", "CONTRE-LA-MONTRE"],
   'menu.soloSub': ["Solo tu e il tempo", "Just you and the clock", "Nur du und die Uhr", "Solo tú y el reloj", "Toi et le chrono"],

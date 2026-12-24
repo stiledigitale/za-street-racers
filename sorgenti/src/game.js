@@ -667,7 +667,9 @@
   }
 
   /* ---------- immagine da condividere: copertina, miglior tempo e nickname ---------- */
-  const COVER = new Image(); COVER.src = COVER_ART;
+  /* a Natale le copertine e la locandina hanno neve sulle scritte e lucine */
+  const XC = XMAS && typeof COVER_ART_X !== 'undefined', COV_H = XC ? COVER_ART_X : COVER_ART, COV_V = XC ? COVER_PT_X : (typeof COVER_PT !== 'undefined' ? COVER_PT : COVER_ART);
+  const COVER = new Image(); COVER.src = COV_H;
   async function shareTime() {
     /* si condivide il tempo appena fatto */
     const p = G.player, track = G.lightTrack || save.track, dist = G.dist || 402, t = p && p.finished ? p.finishTime : 0; if (!t) return;
@@ -705,14 +707,14 @@
     try {
       if (navigator.share && touchSeen) {
         let files = null;
-        try { const blob = await (await fetch(COVER_ART)).blob(); const f = new File([blob], 'za-street-racers.jpg', { type: 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [f] })) files = [f]; } catch (e) { }
+        try { const blob = await (await fetch(XC ? SHARE_XMAS : COVER_ART)).blob(); const f = new File([blob], XC ? 'za-street-racers-natale.jpg' : 'za-street-racers.jpg', { type: 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [f] })) files = [f]; } catch (e) { }
         await navigator.share(Object.assign({ title: 'ZA Street Racers', text: text + ' ' + GAME_URL }, files ? { files: files } : { url: GAME_URL }));
         return;
       }
     } catch (e) { if (e && e.name === 'AbortError') return; }
     const u = encodeURIComponent(GAME_URL), t = encodeURIComponent(text);
     $('sgRow').innerHTML = [['WhatsApp', 'https://wa.me/?text=' + t + '%20' + u], ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u], ['X', 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u], ['Telegram', 'https://t.me/share/url?url=' + u + '&text=' + t]]
-      .map(l => '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>').join('') + '<button type="button" id="sgCopy">' + T('sg.copy') + '</button>';
+      .map(l => '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>').join('') + '<button type="button" id="sgCopy">' + T('sg.copy') + '</button>' + (XC ? '<a href="' + SHARE_XMAS + '" download="za-street-racers-natale.jpg">🎄 ' + T('xmas.poster') + '</a>' : '');
     $('sgCopy').addEventListener('click', () => { try { navigator.clipboard.writeText(text + ' ' + GAME_URL); } catch (e) { } $('sgCopy').textContent = T('sg.copied'); });
     $('sgPanel').hidden = false;
   }
@@ -792,7 +794,7 @@
   (function splash() {
     const sp = $('splash'); if (!sp) return;
     if (navigator.webdriver && !/splash=1/.test(location.search)) { sp.remove(); return; }
-    const setCov = () => { $('splashImg').src = PTQ.matches && typeof COVER_PT !== 'undefined' ? COVER_PT : COVER_ART; };
+    const setCov = () => { $('splashImg').src = PTQ.matches ? COV_V : COV_H; };
     setCov(); try { PTQ.addEventListener('change', setCov); } catch (e) { }
     /* la copertina parte solo dopo la schermata "gira il telefono": in verticale la barra resta ferma a zero */
     let v = 0; const tick = setInterval(() => {
