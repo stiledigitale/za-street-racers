@@ -85,6 +85,16 @@ h2 { font-family: var(--f-d); font-style: italic; font-weight: 900; text-transfo
 .brand h1 .l1 { color: var(--paper); }
 .brand h1 img.za { height: 0.74em; width: auto; vertical-align: -0.02em; margin-right: 0.04em; filter: drop-shadow(0.05em 0.07em 0 var(--ink)); }
 .brand h1 .l2 { color: var(--yellow); }
+/* ===== edizione di Natale ===== */
+.zawrap { position: relative; display: inline-block; -webkit-text-stroke: 0; text-shadow: none; }
+.xhat, .xbadge, .xband { display: none; }
+html.xmas .xhat { display: block; position: absolute; left: -0.08em; top: -0.42em; width: 0.62em; height: 0.5em; transform: rotate(-16deg); pointer-events: none; }
+html.xmas .xhat::before { content: ''; position: absolute; left: 0.06em; bottom: 0.08em; width: 0.5em; height: 0.42em; background: linear-gradient(135deg, #ff4a4a, #c81e2a); clip-path: polygon(0 100%, 100% 100%, 78% 0); border-radius: 0.05em; filter: drop-shadow(0.03em 0.04em 0 #14111c); }
+html.xmas .xhat::after { content: ''; position: absolute; left: 0; bottom: 0; width: 0.62em; height: 0.13em; border-radius: 0.07em; background: #fff; box-shadow: 0.5em -0.38em 0 -0.02em #fff, 0 0.02em 0 #14111c; }
+html.xmas .xbadge { display: inline-block; margin-top: 0.3em; padding: 0.2em 0.7em; border: 0.16em solid var(--ink); border-radius: 0.6em; background: linear-gradient(#ff4a4a, #c81e2a); color: #fff; font: 900 italic 1.05em var(--f-d); box-shadow: 0 0.15em 0 var(--ink); transform: rotate(-2deg); }
+html.xmas .xband { display: block; position: absolute; left: 0; right: 0; top: 0; padding: 0.6em 0; text-align: center; background: linear-gradient(90deg, #b3121f, #e8343f, #b3121f); border-bottom: 0.3em solid #fff; color: #fff; font: 900 italic 3cqh var(--f-d); letter-spacing: 0.04em; text-shadow: 0 0.12em 0 #14111c; z-index: 2; }
+html.pt.xmas .xband { font-size: 4.2cqw; }
+html.pt.xmas .xbadge { font-size: 2.8cqw; margin: 0 0 0 2cqw; }
 .brand p { margin: 0; font-weight: 600; font-size: 1.02em; max-width: 24em; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75em; }
 .tile { color: var(--ink); text-align: left; padding: 0.75em 0.95em 0.8em; display: grid; gap: 0.15em; min-height: 5.1em; align-content: end; transition: transform .08s; }
@@ -589,7 +599,7 @@ html.pt .grace { left: 2cqw; right: 2cqw; width: auto; top: auto; bottom: 3cqw; 
   </div>
   <button class="gbtn dark mfull" id="btnFull" type="button" aria-label="Schermo intero">⛶</button>
   <div id="netCount" hidden></div>
-  <div id="splash"><img id="splashImg" alt="ZA Street Racers"><div class="spbar"><i id="spFill"></i></div><div class="sptap" id="spTap" data-i18n="splash.tap">TOCCA PER GIOCARE</div></div>
+  <div id="splash"><img id="splashImg" alt="ZA Street Racers"><div class="spbar"><i id="spFill"></i></div><div class="sptap" id="spTap" data-i18n="splash.tap">TOCCA PER GIOCARE</div><div class="xband" data-i18n="xmas.band">🎄 BUON NATALE</div></div>
   <div id="corner">
     <button id="btnPause" class="imgbtn" type="button" aria-label="Pausa" data-i18n-aria="btn.pause"><img alt="" id="imgPause"></button>
     <button id="btnSound" type="button" data-i18n="audio.on">AUDIO ON</button>
@@ -607,7 +617,8 @@ html.pt .grace { left: 2cqw; right: 2cqw; width: auto; top: auto; bottom: 3cqw; 
     </div>
     <div class="mscene" id="mScene"></div>
     <div class="brand mlogo">
-      <h1 aria-label="ZA Street Racers"><span class="l1"><img id="zaLogo" class="za" alt="ZA"> STREET</span> <span class="l2">RACERS</span></h1>
+      <h1 aria-label="ZA Street Racers"><span class="l1"><span class="zawrap"><img id="zaLogo" class="za" alt="ZA"><i class="xhat" aria-hidden="true"></i></span> STREET</span> <span class="l2">RACERS</span></h1>
+      <span class="xbadge" data-i18n="xmas.badge">🎄 EDIZIONE DI NATALE</span>
       <p class="mtag" data-i18n="menu.tag">Una strada, un quarto di miglio, il tempo dipende da te!</p>
     </div>
     <nav class="mbtns">

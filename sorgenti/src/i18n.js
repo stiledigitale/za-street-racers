@@ -1,3 +1,6 @@
+/* EDIZIONE DI NATALE: dal 1° dicembre al 6 gennaio, da sola. ?natale=1 la forza, ?natale=0 la spegne. */
+const XMAS = (() => { const q = location.search; if (/natale=0/.test(q)) return false; if (/natale=1/.test(q)) return true; const d = new Date(), m = d.getMonth(); return m === 11 || (m === 0 && d.getDate() <= 6); })();
+if (XMAS) document.documentElement.classList.add('xmas');
 /* ============================================================
    ZA STREET RACERS · LINGUE
    Ogni voce: [italiano, inglese, tedesco, spagnolo, francese].
@@ -145,6 +148,9 @@ const I18N = {
   'sg.copy': ["Copia link", "Copy link", "Link kopieren", "Copiar enlace", "Copier le lien"],
   'sg.copied': ["Link copiato!", "Link copied!", "Link kopiert!", "¡Enlace copiado!", "Lien copié !"],
   'common.close': ["Chiudi", "Close", "Schließen", "Cerrar", "Fermer"],
+  'xmas.badge': ["🎄 EDIZIONE DI NATALE", "🎄 CHRISTMAS EDITION", "🎄 WEIHNACHTSEDITION", "🎄 EDICIÓN DE NAVIDAD", "🎄 ÉDITION DE NOËL"],
+  'xmas.band': ["🎄 BUON NATALE · EDIZIONE DI NATALE 🎅", "🎄 MERRY CHRISTMAS · CHRISTMAS EDITION 🎅", "🎄 FROHE WEIHNACHTEN · WEIHNACHTSEDITION 🎅", "🎄 FELIZ NAVIDAD · EDICIÓN DE NAVIDAD 🎅", "🎄 JOYEUX NOËL · ÉDITION DE NOËL 🎅"],
+  'xmas.share': ["Buon Natale da ZA Street Racers! 🎄 Una strada, un quarto di miglio, il tempo dipende da te. Sfidami:", "Merry Christmas from ZA Street Racers! 🎄 One street, a quarter mile, the time is up to you. Race me:", "Frohe Weihnachten von ZA Street Racers! 🎄 Eine Straße, eine Viertelmeile. Fordere mich heraus:", "¡Feliz Navidad desde ZA Street Racers! 🎄 Una calle, un cuarto de milla. Rétame:", "Joyeux Noël de ZA Street Racers ! 🎄 Une rue, un quart de mile. Défie-moi :"],
   'menu.solo': ["A CRONOMETRO", "TIME ATTACK", "ZEITFAHREN", "CONTRARRELOJ", "CONTRE-LA-MONTRE"],
   'menu.soloSub': ["Solo tu e il tempo", "Just you and the clock", "Nur du und die Uhr", "Solo tú y el reloj", "Toi et le chrono"],
   'res.solo': ["A cronometro · {0}{1} m", "Time attack · {0}{1} m", "Zeitfahren · {0}{1} m", "Contrarreloj · {0}{1} m", "Contre-la-montre · {0}{1} m"],

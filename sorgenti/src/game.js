@@ -701,7 +701,7 @@
   const GAME_URL = 'https://za-street-racers.pages.dev';
   $('sgClose').addEventListener('click', () => { $('sgPanel').hidden = true; });
   async function shareGame() {
-    const text = T('sg.text');
+    const text = T(XMAS ? 'xmas.share' : 'sg.text');
     try {
       if (navigator.share && touchSeen) {
         let files = null;

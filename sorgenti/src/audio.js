@@ -217,7 +217,26 @@ const AUDIO = (function () {
     const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
     o.connect(f); f.connect(g); g.connect(mus.g); o.start(t); o.stop(t + dur + 0.03);
   }
+  /* a Natale: Jingle Bells (J. L. Pierpont 1857, pubblico dominio), con sonagliera. Note in ottavi: [midi, durata] */
+  const JB = [[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,0.5],[64,4],
+              [65,1],[65,1],[65,1.5],[65,0.5],[65,1],[64,1],[64,1],[64,0.5],[64,0.5],[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],
+              [64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,0.5],[64,4],
+              [65,1],[65,1],[65,1.5],[65,0.5],[65,1],[64,1],[64,1],[64,0.5],[64,0.5],[67,1],[67,1],[65,1],[62,1],[60,4]];
+  const JBC = [[48,52,55],[48,52,55],[53,57,60],[43,47,50],[48,52,55],[48,52,55],[53,57,60],[43,47,55]];
+  const JBS = []; { let t = 0; JB.forEach(n => { JBS.push([Math.round(t * 2), n[0], n[1]]); t += n[1]; }); }
+  function bell(t, f, peak) { [1, 2.76, 5.4].forEach((m, k) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f * m; g.gain.setValueAtTime(peak / (k + 1), t); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.9 / (k + 1)); o.connect(g); g.connect(mus.g); o.start(t); o.stop(t + 1); }); }
+  function mStepXmas(i, t) {
+    const st = i % 16, bar = Math.floor(i / 16) % 8, chd = JBC[bar];
+    if (st % 4 === 0) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12); g.gain.setValueAtTime(0.6, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.28); o.connect(g); g.connect(mus.g); o.start(t); o.stop(t + 0.3); }
+    if (st === 4 || st === 12) mNoise(t, 1600, 0.2, 0.14);
+    /* sonagliera su ogni ottavo */
+    if (st % 2 === 0) { mNoise(t, 6500, st % 4 === 2 ? 0.16 : 0.08, 0.09); mNoise(t + 0.02, 9000, 0.05, 0.06); }
+    if (st === 0 || st === 8) { const n = chd[0] - 12; mTone(t, mf(n), 'triangle', 0.22, S16 * 3.5, 700); }
+    if (st === 4 || st === 12) chd.forEach(n => mTone(t, mf(n), 'triangle', 0.05, S16 * 2, 2200));
+    const pos = i % 128; JBS.forEach(n => { if (n[0] === pos) { mTone(t, mf(n[1] + 12), 'square', 0.05, S16 * 2 * n[2] * 0.9, 3000); bell(t, mf(n[1] + 12), 0.05); } });
+  }
   function mStep(i, t) {
+    if (typeof XMAS !== 'undefined' && XMAS) return mStepXmas(i, t);
     const st = i % 16, bar = Math.floor(i / 16) % 16, ch = Math.floor(bar / 2) % 4, full = bar >= 4, lead = bar >= 8;
     /* cassa */
     if (st % 4 === 0) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12);

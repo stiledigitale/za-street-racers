@@ -1,0 +1,11 @@
+const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+(async () => { const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+  const pg = await b.newPage({ viewport: { width: 1280, height: 720 } });
+  pg.on('pageerror', e => console.log('ERR', e.message)); pg.on('console', m => m.type() === 'error' && !/ERR_FILE/.test(m.text()) && console.log('CON', m.text()));
+  await pg.goto('file://' + process.cwd() + '/dist/index.html?natale=1'); await pg.waitForTimeout(2500);
+  await pg.screenshot({ path: '/tmp/x_menu.png' });
+  await pg.evaluate(() => document.querySelector('[data-act=quick]').click()); await pg.waitForTimeout(3200); await pg.screenshot({ path: '/tmp/x_start.png' });
+  await pg.evaluate(() => { const Z = window.__ZSR; Z.G.player.x = 380; Z.G.racers.forEach(r => r.x = 375 + Math.random() * 8); }); await pg.waitForTimeout(300);
+  await pg.goto('file://' + process.cwd() + '/dist/index.html?natale=1&splash=1'); await pg.waitForTimeout(3000); await pg.screenshot({ path: '/tmp/x_splash.png' });
+  await pg.goto('file://' + process.cwd() + '/dist/index.html?natale=0'); await pg.waitForTimeout(2000); await pg.screenshot({ path: '/tmp/x_off.png' });
+  await b.close(); })();

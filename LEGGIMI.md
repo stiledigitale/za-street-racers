@@ -58,3 +58,9 @@ Come Tactical Racing Simulator: **Supabase Realtime**, progetto `stiledigitale_g
 - Gara in verticale: scena 16:9 in alto, sotto il cruscotto grande disegnato su un secondo canvas (`cvP`, `RENDER.drawHudPortrait`): posizione, tempo, mini pista, semaforo, motore, nitro, contagiri grande e ultima cambiata; in basso NITRO e GAS grandi.
 - Menu, garage, piloti, classifica, carriera, online, come si gioca, risultati e copertina hanno la loro disposizione verticale.
 - Girando il telefono durante la gara il gioco va in pausa. La vecchia schermata "gira il telefono" non compare più.
+
+## 🎄 Edizione di Natale (24/12/2026)
+- Si accende da sola dal **1° dicembre al 6 gennaio** (costante `XMAS` in `src/i18n.js`); `?natale=1` la forza, `?natale=0` la spegne. Il 7 gennaio il gioco torna normale senza toccare niente.
+- Neve che cade su gara e menu (`snowfall`), neve sopra muro, rete, balaustra del Garda e siepe in basso (`snowCap`), filo di lucine colorate che lampeggiano lungo il bordo pista (`xmasLights`), alberi di Natale con palline e stella alla partenza e dopo l'arrivo (`xmasTree`), tutto in `src/render.js`.
+- Cappello di Babbo Natale sul logo ZA del menu, adesivo rosso "🎄 EDIZIONE DI NATALE", fascia rossa "BUON NATALE" sulla copertina d'avvio, testo di condivisione natalizio (`xmas.*` in 5 lingue).
+- Musica del menu: Jingle Bells (J. L. Pierpont 1857, pubblico dominio) con sonagliera (`mStepXmas` in `src/audio.js`).

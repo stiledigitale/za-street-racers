@@ -853,6 +853,15 @@ const RENDER = (function () {
       ctx.save(); ctx.beginPath(); ctx.rect(xs(z[0]), 0, xs(z[1]) - xs(z[0]), H); ctx.clip();
       tileDraw(ctx, T.fence, camX * PPM, base - (T.fence._lh || T.fence.height)); ctx.restore();
     });
+    if (XM) {
+      /* neve sopra il muro e sulla rete, lucine di Natale lungo tutto il bordo */
+      const fh = (T.fence && (T.fence._lh || T.fence.height)) || 86, wt = base - (T.jersey ? T.jersey.height : 40) - (RAIL && RAIL.height ? RAIL.height - 6 : 0);
+      let x = 0; const segs = [];
+      const zz = zones.filter(z => z[1] > left && z[0] < right).map(z => [Math.max(0, xs(z[0])), Math.min(W, xs(z[1]))]).sort((a, b) => a[0] - b[0]);
+      zz.forEach(z => { if (z[0] > x) segs.push([x, z[0], wt]); segs.push([z[0], z[1], base - fh + 2]); x = z[1]; }); if (x < W) segs.push([x, W, wt]);
+      const so = camX * PPM;
+      segs.forEach(sg => { snowCap(ctx, sg[0], sg[1], sg[2] + 1, 11, so); xmasLights(ctx, sg[0], sg[1], sg[2] + 9, 12, 30, so); });
+    }
     /* striscioni: ogni 26 m sul muro, alternati; nei tratti dei tifosi legati alla recinzione */
     if (BANNERS.length && BANNERS.every(b => b.complete && b.width)) {
       const step = 26;
@@ -868,6 +877,67 @@ const RENDER = (function () {
         if (P.night) ctx.restore();
       }
     }
+  }
+  /* ================= NATALE ================= */
+  const XM = typeof XMAS !== 'undefined' && XMAS, BULBS = ['#ff3b3b', '#ffd23f', '#3cf07a', '#4fb6ff', '#ff7ad9'];
+  /* cappa di neve con gobbe sopra una linea orizzontale */
+  function snowCap(ctx, x0, x1, y, th, seed) {
+    if (x1 <= x0) return;
+    ctx.fillStyle = '#f7fbff'; ctx.strokeStyle = 'rgba(120,150,190,0.55)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(x0, y + 2);
+    for (let x = x0; x <= x1; x += 9) { const b = 0.5 + 0.5 * Math.sin((x + seed) * 0.11) * Math.sin((x + seed) * 0.037); ctx.lineTo(x, y - th * (0.55 + 0.45 * b)); }
+    ctx.lineTo(x1, y + 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+    /* qualche ghiacciolo */
+    ctx.fillStyle = 'rgba(220,240,255,0.9)';
+    for (let x = x0 + 14; x < x1; x += 37) { const l = 3 + ((x * 7 + seed) % 6); ctx.beginPath(); ctx.moveTo(x - 2, y + 1); ctx.lineTo(x + 2, y + 1); ctx.lineTo(x, y + 1 + l); ctx.fill(); }
+  }
+  /* filo di lucine colorate che lampeggiano, appeso a festoni */
+  function xmasLights(ctx, x0, x1, y, sag, step, off) {
+    const t = performance.now() / 1000;
+    ctx.strokeStyle = '#1b2a1b'; ctx.lineWidth = 1.6; ctx.beginPath();
+    const seg = step * 4;
+    for (let x = x0; x <= x1; x += 4) { const u = ((x - x0 + off) % seg + seg) % seg / seg; const yy = y + Math.sin(u * Math.PI) * sag; x === x0 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy); }
+    ctx.stroke();
+    for (let x = x0 + ((step - off % step) % step); x <= x1; x += step) {
+      const k = Math.round((x + off) / step), u = ((x - x0 + off) % seg + seg) % seg / seg, yy = y + Math.sin(u * Math.PI) * sag + 4;
+      const on = ((Math.floor(t * 2.2) + k) % 3) !== 0, col = BULBS[((k % 5) + 5) % 5];
+      ctx.save(); if (on) { ctx.shadowColor = col; ctx.shadowBlur = 10; }
+      ctx.fillStyle = on ? col : 'rgba(70,60,80,0.9)'; ctx.beginPath(); ctx.ellipse(x, yy, 4.6, 6.2, 0, 0, TAU); ctx.fill(); ctx.restore();
+      if (on) { ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.beginPath(); ctx.arc(x - 1.4, yy - 2, 1.4, 0, TAU); ctx.fill(); }
+      ctx.fillStyle = '#2a2a2a'; ctx.fillRect(x - 2, yy - 6, 4, 3);
+    }
+  }
+  /* albero di Natale con palline, lucine e stella */
+  function xmasTree(ctx, x, yb, h) {
+    const t = performance.now() / 1000, w = h * 0.62;
+    ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(x, yb, w * 0.5, 5, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#6b3d1f'; ctx.fillRect(x - h * 0.05, yb - h * 0.12, h * 0.1, h * 0.12);
+    for (let i = 0; i < 3; i++) {
+      const top = yb - h * (0.42 + i * 0.25) - h * 0.12, bot = yb - h * 0.1 - i * h * 0.22, ww = w * (1 - i * 0.24) / 2;
+      ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x + ww, bot); ctx.lineTo(x - ww, bot); ctx.closePath();
+      ctx.fillStyle = i % 2 ? '#1f8a3a' : '#187032'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+      /* neve sui rami */
+      ctx.fillStyle = '#f4faff'; ctx.beginPath(); ctx.moveTo(x - ww * 0.92, bot - 1); for (let k = 0; k <= 6; k++) ctx.lineTo(x - ww * 0.92 + k * ww * 1.84 / 6, bot - 3 - (k % 2) * 4); ctx.lineTo(x + ww * 0.92, bot + 1); ctx.closePath(); ctx.fill();
+      for (let k = 0; k < 4; k++) { const fx = x + (k - 1.5) / 1.5 * ww * 0.6, fy = bot - h * 0.06 - (k % 2) * h * 0.05, on = ((Math.floor(t * 2) + k + i) % 2) === 0, col = BULBS[(k + i * 2) % 5];
+        ctx.save(); if (on) { ctx.shadowColor = col; ctx.shadowBlur = 9; } ctx.fillStyle = col; ctx.beginPath(); ctx.arc(fx, fy, h * 0.032, 0, TAU); ctx.fill(); ctx.restore(); }
+    }
+    /* stella */
+    const sy = yb - h * 1.04, R = h * 0.075; ctx.save(); ctx.shadowColor = '#ffe66b'; ctx.shadowBlur = 14 + 6 * Math.sin(t * 3);
+    ctx.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? R * 0.45 : R; ctx.lineTo(x + Math.cos(a) * r, sy + Math.sin(a) * r); } ctx.closePath();
+    ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore();
+  }
+  /* neve che cade, in primo piano su tutta la scena */
+  const FLAKES = []; for (let i = 0; i < 230; i++) FLAKES.push({ x: Math.random() * W, y: Math.random() * H, r: 0.8 + Math.random() * 2.6, v: 22 + Math.random() * 46, ph: Math.random() * TAU });
+  let snowT = 0;
+  function snowfall(ctx, camX) {
+    const now = performance.now() / 1000, dt = Math.min(0.05, snowT ? now - snowT : 0); snowT = now;
+    ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.88)';
+    FLAKES.forEach(f => {
+      f.y += f.v * dt * (0.6 + f.r * 0.25); if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+      const x = ((f.x - camX * PPM * (0.15 + f.r * 0.12) + Math.sin(now * 0.8 + f.ph) * 9) % W + W) % W;
+      ctx.globalAlpha = Math.min(1, 0.55 + f.r * 0.18); ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, TAU); ctx.fill();
+    });
+    ctx.restore();
   }
   function drawWorld(ctx, st) {
     const camX = st.camX, off = camX * PPM;
@@ -931,6 +1001,7 @@ const RENDER = (function () {
       }
       const bl = GIMG.balu; bl._lw = bl.width / k; bl._lh = bl.height / k;
       tileDraw(ctx, bl, camX * PPM, ROAD_TOP + 3 - bl._lh);
+      if (XM) { snowCap(ctx, 0, W, ROAD_TOP + 4 - bl._lh, 6, camX * PPM); xmasLights(ctx, 0, W, ROAD_TOP + 9 - bl._lh, 8, 28, camX * PPM); }
     }
     else {
       const blk = 3, b0 = Math.floor(camX / blk) * blk;
@@ -977,6 +1048,7 @@ const RENDER = (function () {
       if (okImg(LF)) {
         /* bordo basso: recinzione con la siepe di Christian e qualche cespuglio davanti */
         const fk = 92 / LF.height; LF._lw = LF.width * fk; LF._lh = 92; tileDraw(ctx, LF, off, H - LF._lh + 4);
+        if (XM) snowCap(ctx, 0, W, H - LF._lh + 30, 6, off * 1.3);
         const bu = VEGI && VEGI.bush;
         if (okImg(bu)) {
           const seg = 9, bh = 62, bw = bu.width * bh / bu.height;
@@ -1696,6 +1768,7 @@ const RENDER = (function () {
     ctx.drawImage(im, Math.round(x - w * ax), Math.round(y - h), w, h);
   }
   function hostess(ctx, st) {
+    if (XM) [[-14, 160], [st.dist ? st.dist + 16 : 9999, 165]].forEach(([m, hh]) => { const x = (m - st.camX) * PPM; if (x > -120 && x < W + 120) xmasTree(ctx, x, ROAD_TOP + 2, hh); });
     const now = performance.now();
     if (st.phase === 'stage' && hostPh !== 'stage') { hostT0 = now; greenT0 = null; }
     if (st.phase === 'race' && hostPh !== 'race') greenT0 = now;
@@ -1758,6 +1831,7 @@ const RENDER = (function () {
     /* grana della carta su tutta la scena, ferma come in un'illustrazione */
     if (!PAPER) { PAPER = mk(W, H); const pc = PAPER.getContext('2d'); pc.fillStyle = pc.createPattern(noiseTex(), 'repeat'); pc.fillRect(0, 0, W, H); }
     /* grana di carta sulla scena tolta: grafica pulita */
+    if (XM) snowfall(ctx, st.camX);
     if (st.hud === 'pt') drawMsg(ctx, st); else if (st.hud) drawHud(ctx, st);
   }
 
